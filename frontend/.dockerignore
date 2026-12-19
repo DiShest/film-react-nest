@@ -1,0 +1,13 @@
+node_modules
+dist
+dist-ssr
+storybook-static
+coverage
+.git
+.env*
+*.local
+.npmrc
+*.log
+.vscode
+.idea
+.DS_Store

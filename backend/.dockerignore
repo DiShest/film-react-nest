@@ -1,0 +1,16 @@
+node_modules
+dist
+build
+coverage
+.git
+.env*
+*.local
+.npmrc
+*.log
+.vscode
+.idea
+.DS_Store
+test
+**/*.spec.ts
+**/*.test.ts
+*.tsbuildinfo

@@ -1,4 +1,3 @@
-
 import { Global, Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TypeOrmModule, TypeOrmModuleOptions } from '@nestjs/typeorm';
@@ -13,9 +12,7 @@ import { Schedule } from './schedule.entity';
       imports: [ConfigModule],
       inject: [ConfigService],
       useFactory: (config: ConfigService): TypeOrmModuleOptions => {
-        const url = new URL(
-          config.getOrThrow<string>('DATABASE_URL'),
-        );
+        const url = new URL(config.getOrThrow<string>('DATABASE_URL'));
         const driver = config.getOrThrow<string>('DATABASE_DRIVER');
         if (driver !== 'postgres') {
           throw new Error(`Unsupported database driver: ${driver}`);
@@ -38,4 +35,3 @@ import { Schedule } from './schedule.entity';
   exports: [TypeOrmModule],
 })
 export class DatabaseModule {}
-
