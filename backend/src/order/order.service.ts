@@ -44,14 +44,14 @@ export class OrderService {
   private isValidTicket(ticket: OrderTicketDto): boolean {
     return Boolean(
       ticket &&
-      typeof ticket.film === 'string' &&
-      ticket.film.length > 0 &&
-      typeof ticket.session === 'string' &&
-      ticket.session.length > 0 &&
-      Number.isInteger(ticket.row) &&
-      ticket.row > 0 &&
-      Number.isInteger(ticket.seat) &&
-      ticket.seat > 0,
+        typeof ticket.film === 'string' &&
+        ticket.film.length > 0 &&
+        typeof ticket.session === 'string' &&
+        ticket.session.length > 0 &&
+        Number.isInteger(ticket.row) &&
+        ticket.row > 0 &&
+        Number.isInteger(ticket.seat) &&
+        ticket.seat > 0,
     );
   }
 }

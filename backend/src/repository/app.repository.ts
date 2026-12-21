@@ -1,4 +1,8 @@
-import { BadRequestException, Injectable, NotFoundException } from '@nestjs/common';
+import {
+  BadRequestException,
+  Injectable,
+  NotFoundException,
+} from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { DataSource, Repository } from 'typeorm';
 import { Film } from '../database/film.entity';
@@ -17,23 +21,36 @@ interface BookingGroup {
 export class AppRepository implements FilmsRepository {
   constructor(
     @InjectRepository(Film) private readonly films: Repository<Film>,
-    @InjectRepository(Schedule) private readonly schedules: Repository<Schedule>,
+    @InjectRepository(Schedule)
+    private readonly schedules: Repository<Schedule>,
     private readonly dataSource: DataSource,
   ) {}
 
   async getFilms(): Promise<FilmDto[]> {
     const films = await this.films.find();
-    return films.map(({ id, rating, director, tags, image, cover, title, about, description }) => ({
-      id,
-      rating,
-      director,
-      tags: tags ?? [],
-      image,
-      cover,
-      title,
-      about,
-      description,
-    }));
+    return films.map(
+      ({
+        id,
+        rating,
+        director,
+        tags,
+        image,
+        cover,
+        title,
+        about,
+        description,
+      }) => ({
+        id,
+        rating,
+        director,
+        tags: tags ?? [],
+        image,
+        cover,
+        title,
+        about,
+        description,
+      }),
+    );
   }
 
   async getSchedule(filmId: string): Promise<SessionDto[]> {
@@ -61,7 +78,9 @@ export class AppRepository implements FilmsRepository {
         groups.set(key, group);
       }
       if (group.seats.includes(seat)) {
-        throw new BadRequestException({ error: 'Одно место указано несколько раз' });
+        throw new BadRequestException({
+          error: 'Одно место указано несколько раз',
+        });
       }
       group.seats.push(seat);
     }
@@ -70,7 +89,9 @@ export class AppRepository implements FilmsRepository {
       const filmRepo = manager.getRepository(Film);
       const scheduleRepo = manager.getRepository(Schedule);
       const sessions = new Map<string, SessionDto>();
-      const sortedGroups = Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b));
+      const sortedGroups = Array.from(groups.entries()).sort(([a], [b]) =>
+        a.localeCompare(b),
+      );
 
       for (const [key, group] of sortedGroups) {
         const schedule = await scheduleRepo.findOne({
@@ -96,7 +117,9 @@ export class AppRepository implements FilmsRepository {
             row > schedule.rows ||
             seat > schedule.seats
           ) {
-            throw new BadRequestException({ error: 'Место находится за пределами зала' });
+            throw new BadRequestException({
+              error: 'Место находится за пределами зала',
+            });
           }
           if (booked.includes(place)) {
             throw new BadRequestException({ error: 'Место уже занято' });

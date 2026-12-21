@@ -1,5 +1,9 @@
 # FILM!
 
+## Развёрнутое приложение
+
+- Фронтенд: https://dishest-film.nomorepartiessite.ru
+- Бэкенд: https://api.dishest-film.nomorepartiessite.ru/api/afisha/films
 ## Установка
 
 ### MongoDB
